@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Sign In | AUT-03 UAV GPS Drift Analytics{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-visual-pane">
+        <canvas id="telemetry-canvas" data-mode="login"></canvas>
+        <div class="radar-ring ring-1"></div>
+        <div class="radar-sweep"></div>
+        <div class="auth-overlay-copy">
+            <span class="badge-glow">WAYPOINT TELEMETRY UPLINK</span>
+            <h2>Authenticate Session</h2>
+            <p>Sign in to inspect Flight UAV-UWS-03 drift statistics, IQR outlier flags, and playable trajectory visualizations.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-pane slide-in-up">
+        <h2>Researcher Sign In</h2>
+        <p class="muted-text">Protected Flask-Login session with CSRF token verification.</p>
+
+        <form method="POST" action="{{ url_for('login') }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control", placeholder="ezekiel.lalatag@tup.edu.ph") }}
+                {% for error in form.email.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control", placeholder="Enter your password") }}
+                {% for error in form.password.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn-primary btn-full") }}
+        </form>
+
+        <p class="auth-switch">Need an evaluator account? <a href="{{ url_for('register') }}">Create one now</a>.</p>
+    </div>
+</section>
+{% endblock %}

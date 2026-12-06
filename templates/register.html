@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | AUT-03 UAV GPS Drift Analytics{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-visual-pane">
+        <canvas id="telemetry-canvas" data-mode="register"></canvas>
+        <div class="radar-ring ring-1"></div>
+        <div class="radar-ring ring-2"></div>
+        <div class="auth-overlay-copy">
+            <span class="badge-glow">GNSS CONSTELLATION LOCK</span>
+            <h2>Researcher Onboarding</h2>
+            <p>Register to unlock the protected AUT-03 telemetry analytics dashboard, statistical tables, and interactive trajectory animations.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-pane slide-in-up">
+        <h2>Create Account (Sign Up)</h2>
+        <p class="muted-text">Passwords are hashed via Werkzeug PBKDF2-SHA256 prior to SQLite storage.</p>
+
+        <form method="POST" action="{{ url_for('register') }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.full_name.label }}
+                {{ form.full_name(class="form-control", placeholder="e.g., Ezekiel M. Lalatag") }}
+                {% for error in form.full_name.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control", placeholder="ezekiel.lalatag@tup.edu.ph") }}
+                {% for error in form.email.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control", placeholder="Minimum 6 characters") }}
+                {% for error in form.password.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class="form-control", placeholder="Re-enter password") }}
+                {% for error in form.confirm_password.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn-primary btn-full") }}
+        </form>
+
+        <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in here</a>.</p>
+    </div>
+</section>
+{% endblock %}

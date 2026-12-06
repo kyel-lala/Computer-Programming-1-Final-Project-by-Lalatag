@@ -1,0 +1,53 @@
+{
+  "topic_id": "AUT-03",
+  "topic_title": "GPS Drift Anomalies in Autonomous Waypoint-Guided UAV Telemetry",
+  "dataset_source": "UAV Telemetry Dataset with Waypoint Navigation (Zenodo DOI: 10.5281/zenodo.15912415, CC-BY-4.0)",
+  "unique_filter": "flight_id == 'UAV-UWS-03' AND 25.0 <= altitude_m <= 35.0 AND satellites_visible >= 6",
+  "time_range_s": [
+    0.0,
+    619.5
+  ],
+  "standardization": {
+    "raw_row_count": 1310,
+    "conversion_coercions": {
+      "timestamp_s": 0,
+      "waypoint_id": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "altitude_m": 0,
+      "ref_latitude": 0,
+      "ref_longitude": 0,
+      "ref_altitude_m": 0,
+      "hdop": 0,
+      "satellites_visible": 0
+    },
+    "total_coerced_cells": 0
+  },
+  "filtering": {
+    "target_flight_id": "UAV-UWS-03",
+    "after_flight_id_rows": 1310,
+    "after_altitude_band_rows": 1274,
+    "after_gnss_lock_rows": 1274,
+    "excluded_by_filter_rows": 36
+  },
+  "cleaning": {
+    "missing_rows_dropped": 16,
+    "duplicate_rows_removed": 18,
+    "invalid_bounds_removed": 0,
+    "final_cleaned_rows": 1240,
+    "flagged_eh_outliers": 65,
+    "eh_upper_iqr_fence_m": 3.2876
+  },
+  "execution_ms": 635.58,
+  "visualizations": {
+    "static": {
+      "position_scatter": "fig1_position_scatter.png",
+      "error_distribution": "fig2_error_distribution.png",
+      "correlation_heatmap": "fig3_hdop_drift_heatmap.png"
+    },
+    "animations": {
+      "waypoint_trajectory": "anim1_waypoint_trajectory.html",
+      "drift_windows": "anim2_cumulative_drift_window.html"
+    }
+  }
+}

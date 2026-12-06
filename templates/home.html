@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home | AUT-03 UAV GPS Drift Analytics{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-pill">Assigned Topic ID: {{ project_meta.topic_id }} • {{ project_meta.pillar }}</div>
+    <h1>Statistical Characterization &amp; Anomaly Detection of GPS Position Drift in Autonomous Waypoint-Guided UAV Telemetry</h1>
+    <p class="hero-lead">
+        An end-to-end Flask &amp; NumPy engineering analytics platform evaluating horizontal and vertical Global Navigation Satellite System (GNSS) drift across stationary hover holds and dynamic waypoint transit legs.
+    </p>
+    <div class="hero-actions">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="btn-primary">Open Protected Research Dashboard</a>
+            <a href="{{ url_for('dataset_view') }}" class="btn-secondary">Inspect Cleaned Telemetry &amp; Groups</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn-primary">Create Researcher Account</a>
+            <a href="{{ url_for('login') }}" class="btn-secondary">Sign In to Dashboard</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="grid-3">
+    <article class="info-card">
+        <h3>1. Engineering Problem</h3>
+        <p>
+            Unmanned Aerial Vehicles (UAVs) executing autonomous waypoint navigation rely on single-frequency GNSS receivers susceptible to multipath reflections, satellite geometry dilution (HDOP), and dynamic attitude lag. Unmonitored radial drift compromises geofencing and obstacle clearance.
+        </p>
+    </article>
+    <article class="info-card">
+        <h3>2. Verified Open Dataset</h3>
+        <p>
+            Derived from the <strong>UAV Telemetry Dataset with Waypoint Navigation</strong> (University of the West of Scotland, Zenodo DOI: <code>10.5281/zenodo.15912415</code>, CC-BY-4.0), filtered uniquely to Mission Flight <code>UAV-UWS-03</code> at the 30.0 m AGL operating band.
+        </p>
+    </article>
+    <article class="info-card">
+        <h3>3. Application Purpose</h3>
+        <p>
+            Extends Laboratory Activity 10 with secure researcher authentication, an 8-stage NumPy/Pandas analytics pipeline, IQR outlier auditing, three static diagnostic figures, and two interactive in-browser telemetry animations.
+        </p>
+    </article>
+</section>
+{% endblock %}
